@@ -76,7 +76,8 @@ export function makeDb(config) {
       const g = s.get(id);
       g.onsuccess = () => {
         const cur = g.result || {};
-        const next = Object.assign({}, cur, changes, { updatedAt: Date.now() });
+        const next = Object.assign({}, cur, changes);
+        if (!Object.prototype.hasOwnProperty.call(changes || {}, 'updatedAt')) next.updatedAt = Date.now();
         s.put(next);
         resolve(next);
       };
