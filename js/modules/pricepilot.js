@@ -62,7 +62,7 @@ export function makePricePilot(config, ctx) {
     const row = rows.find((r) => r.id === id);
     if (!row) return { ok: false, error: 'SKU not found.' };
     const old = Number(row.current) || 0;
-    await ctx.db.put('skus', Object.assign({}, row, { prev: round2(old), current: round2(value), updatedAt: nowIso() }));
+    await ctx.db.update('skus', id, { prev: round2(old), current: round2(value), updatedAt: nowIso() });
     return { ok: true };
   }
 
