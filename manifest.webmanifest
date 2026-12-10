@@ -1,0 +1,16 @@
+{
+  "name": "PricePilot",
+  "short_name": "PricePilot",
+  "description": "Paste competitor price data (CSV or a manual list) into a local price book, track changes per SKU, and get repricing suggestions with your own key. Export the repricing list and an ICS recheck reminder. No servers, no accounts, no telemetry.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#166534",
+  "orientation": "any",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-44.svg", "sizes": "44x44", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
