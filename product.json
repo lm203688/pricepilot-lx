@@ -1,0 +1,52 @@
+{
+  "name": "PricePilot",
+  "shortName": "PricePilot",
+  "tagline": "Local competitor price comparison and repricing suggestions",
+  "description": "Paste competitor price data (CSV or a manual list) into a local price book, track changes per SKU, and get repricing suggestions with your own key. Export the repricing list and an ICS recheck reminder. No servers, no accounts, no telemetry.",
+  "theme": "#166534",
+  "category": "Business",
+  "price": "24",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "money",
+  "free": { "text": "Price book for up to 10 SKUs + manual comparison", "aiLimit": "up to 20 AI repricing suggestions per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$24 once" },
+  "features": [
+    "Paste or enter competitor prices per SKU (CSV or manual)",
+    "Price book with change tracking per SKU (current vs previous)",
+    "Competitor low/high range per SKU",
+    "AI repricing suggestion from your own key (price, reason)",
+    "Export the repricing list as CSV",
+    "ICS recheck reminder so you come back and compare again"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "CSV + ICS reminder" },
+    { "label": "Price", "value": "$24 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "PricePilot vs repricing SaaS",
+    "headers": ["PricePilot", "Repricing SaaS"],
+    "rows": [
+      ["$24 once", "$30+/month (typical subscription)"],
+      ["Paste your own data, local", "Connects to marketplace APIs (listing access)"],
+      ["BYOK AI suggestions", "Cloud repricing engine"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it fetch prices automatically?", "a": "No. v1 keeps you in control: you paste or enter competitor prices yourself. It does not connect to marketplace accounts." },
+    { "q": "Where is my price book stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; AI sends only the current SKU context from your browser to your provider." },
+    { "q": "Does it use AI?", "a": "Optionally — repricing suggestions with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "What does Pro cost?", "a": "$24 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first price book + BYOK repricing suggestions, without marketplace API access or a cloud price database.",
+  "keywords": ["price", "pricing", "competitor", "repricing", "ecommerce", "amazon seller", "etsy", "margin", "compare prices", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "PricePilot: local competitor price comparison and repricing suggestions, $24 once, local-first.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "ListingPro (ecommerce listing copy)", "url": "", "note": "link added at release" }
+  ]
+}
