@@ -43,7 +43,7 @@ export function makePricePilot(config, ctx) {
     if (!isFinite(current) || current <= 0) return { ok: false, error: 'Enter a current price greater than zero.' };
     const count = (await list()).length;
     if (count + 1 > skuLimit.max) {
-      return { ok: false, error: 'SKU limit reached for this month (up to ' + skuLimit.max + '). Pro removes the limit — coming soon.' };
+      return { ok: false, error: 'SKU limit reached for this month (up to ' + skuLimit.max + '). Pro removes the limit.' };
     }
     const row = {
       name, sku: rec.sku || '', asin: rec.asin || '', category: rec.category || '',
@@ -70,8 +70,8 @@ export function makePricePilot(config, ctx) {
 
   async function suggestPrice(id, opts) {
     opts = opts || {};
-    if (!aiLimit.canUse()) {
-      return { ok: false, error: 'AI suggestion limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !aiLimit.canUse()) {
+      return { ok: false, error: 'AI suggestion limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     }
     const rows = await list();
     const row = rows.find((r) => r.id === id);
@@ -142,7 +142,7 @@ export function makePricePilot(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Competitor price book</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($24) — coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($24)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Add SKU</h3>' +
@@ -174,6 +174,8 @@ export function makePricePilot(config, ctx) {
         '<div data-x="list"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
     const renderLimits = () => {
       q('limits').textContent = 'Free limits this month — SKUs: ' + skuLimit.remaining() + '/' + skuLimit.max +
         ' · AI: ' + aiLimit.remaining() + '/' + aiLimit.max + '.';
